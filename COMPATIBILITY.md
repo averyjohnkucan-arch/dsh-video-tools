@@ -1,4 +1,10 @@
-# DSH compatibility — 0.5.1
+# DSH compatibility
+
+## 0.5.8
+
+All 50 tests passed on Linux x64 with Node 24.22.3 and DSH 0.2.2-rc.5. They cover empty and saved model settings, tool registration, request routing, cancellation, and FFmpeg encoding and playback validation. Rendering tests use controlled workers and do not qualify a specific checkpoint's image quality.
+
+## 0.5.1
 
 Reviewed on November 14, 2026 against DSH **0.2.2-rc.1**, Cordis **4.1.0** and Schemastery **3.19.0**. Dependency declarations and lockfiles target the current host instead of pulling in the older DSH/Cordis API generation.
 

@@ -81,6 +81,8 @@ The local integration suite includes real Cordis registry/disposal, owner routes
 
 ## Recommended models and verified downloads
 
+A fresh install starts with empty runtime and model paths. If the previous instance had no video generation model selected, installing the plugin completes its restore. To enable generation later, install a runtime in **Settings → Video Generation** and choose a model from **Recommended models** or scan your existing model folder. The standard LTX and HQ presets retain their individual sampling settings.
+
 Open **Recommended models · exact revisions and hashes** in this plugin's settings card. The catalog records the checkpoints/components from the owner's configured setup with immutable repository revisions and SHA-256 (or Git blob hashes for small snapshot assets). Expand **Files, sizes and exact identities** before selecting a set.
 
 **Download / verify recommended** saves a complete pinned set in this plugin's private `recommended-models` directory. Downloads resume from partial files, validate content before publishing final files, preserve existing models, and expose progress, cancellation and explicit failures. Repeating the action verifies/reuses existing files. Downloads do not start inference. **Add downloaded files** fills the existing model import/edit workflow for review and saving. Runtime installation remains separate.

@@ -9,6 +9,7 @@ import {request,PRESETS} from '../lib/request.js';
 import {finishMedia,validateMedia,probe,validateDecodedMedia} from '../lib/media.js';
 import {run} from '../lib/process.js';
 const cfg=defaults();cfg.ffmpegExecutable=executable('ffmpeg');cfg.ffprobeExecutable=executable('ffprobe');
+for(const [name,profile] of Object.entries(cfg.models))profile.modelPath='/models/'+name+'.gguf';
 test('every preset, custom padding and square crop retain native generation dimensions',()=>{
  for(const [resolution,[w,h]] of Object.entries(PRESETS))for(const shape of ['landscape','square']){
   const r=request({prompt:'scene',resolution,shape},cfg);
