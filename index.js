@@ -15,7 +15,7 @@ export async function apply(ctx,config){
  ctx.inject(['subprocess'],scope=>scope.effect(()=>{runtime.subprocess=scope.get('subprocess');return()=>runtime.subprocess=null;}));
  ctx.inject(['modelScheduler'],scope=>scope.effect(()=>{runtime.scheduler=scope.get('modelScheduler');return()=>runtime.scheduler=null;}));
  const token=randomBytes(32).toString('hex'),connection={path:'/plugins/dsh-video-tools/action',token};
- ctx.on('webserver/index-inject',items=>items.push({kind:'global',name:'__DSH_VIDEO_TOOLS__',value:connection}));
+ ctx.on('webserver/index-inject',(items,peer)=>{if(peer&&peer.principal?.kind!=='owner')return;items.push({kind:'global',name:'__DSH_VIDEO_TOOLS__',value:connection});});
  ctx.inject(['connection'],scope=>scope.effect(()=>ctx.webServer.register({kind:'exact',path:'/plugins/dsh-video-tools/connection',handler:async(req,res)=>{
   res.setHeader('Cache-Control','no-store');if(req.method!=='GET'||req.headers.origin&&req.headers.origin!==ctx.webServer.getOrigin()){res.writeHead(403);res.end();return;}if(!scope.connection.authorizeIndex(req,res))return;res.setHeader('Content-Type','application/json');res.end(JSON.stringify(connection));
  }})));
