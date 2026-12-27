@@ -56,3 +56,34 @@ test('reuses verified sibling files via hardlink without duplicate downloads',as
  const s1=await lstat(first.paths[0].path),s2=await lstat(second.paths[0].path);
  assert.equal(s2.isSymbolicLink(),false);assert.equal(s1.ino,s2.ino);
 });
+test('parallel ranged chunk download and resume from legacy .part verifies sha256',async t=>{
+ const root=await mkdtemp(join(tmpdir(),'recommended-parallel-'));t.after(()=>rm(root,{recursive:true,force:true}));
+ const payload=Buffer.alloc(1024,0x41);for(let i=0;i<payload.length;i++)payload[i]=(i*31+7)&0xff;
+ const file={name:'chunked.bin',target:'chunked.bin',role:'modelPath',repo:'owner/model',revision:'c'.repeat(40),file:'chunked.bin',size:payload.length,sha256:createHash('sha256').update(payload).digest('hex'),downloadable:true};
+ const catalog=join(root,'catalog.json');await writeFile(catalog,JSON.stringify({models:[{id:'p',files:[file]}]}));
+ // Pre-seed legacy single-stream prefix (first 200 bytes)
+ await mkdir(join(root,'downloads/p'),{recursive:true});
+ await writeFile(join(root,'downloads/p/chunked.bin.part'),payload.subarray(0,200));
+ const ranges=[];
+ const models=new RecommendedModels(pathToFileURL(catalog),join(root,'downloads'),async(_url,opts)=>{
+  const m=/^bytes=(\d+)-(\d+)$/.exec(opts.headers?.Range||'');assert.ok(m,'expected byte range');
+  const start=Number(m[1]),end=Number(m[2]);ranges.push([start,end]);
+  return new Response(payload.subarray(start,end+1),{status:206,headers:{'content-range':`bytes ${start}-${end}/${payload.length}`}});
+ },{parallelChunks:true,parallelMinBytes:128,chunkSize:256,concurrency:4});
+ t.after(()=>models.dispose());
+ await models.action('recommendedDownload',{id:'p'});
+ const job=await settled(models);
+ assert.equal(job.status,'complete');
+ assert.ok(ranges.length>=3);
+ assert.equal(ranges[0][0],200,'resumes from legacy .part prefix');
+ assert.deepEqual(await readFile(job.paths[0].path),payload);
+});
+test('VideoRuntime readiness(ltx) reports missing paths honestly and validates autoSetup presets',async t=>{
+ const {VideoRuntime}=await import('../lib/runtime.js');
+ const root=await mkdtemp(join(tmpdir(),'video-readiness-'));t.after(()=>rm(root,{recursive:true,force:true}));
+ const rt=new VideoRuntime({},root);await rt.init();t.after(()=>rt.dispose());
+ const r0=await rt.readiness('ltx');
+ assert.equal(r0.configured,false);assert.equal(r0.hqConfigured,false);assert.ok(r0.missing.includes('standard.modelPath'));
+ await assert.rejects(()=>rt.autoSetup({preset:'invalid'}),/valid Auto-Setup preset/);
+ await assert.rejects(()=>rt.autoSetup({preset:'ltx',modelsDir:'relative/path'}),/absolute path/);
+});
