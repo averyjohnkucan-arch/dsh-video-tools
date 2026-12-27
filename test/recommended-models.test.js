@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,writeFile,readFile,rm,mkdir,symlink} from 'node:fs/promises';
+import {mkdtemp,writeFile,readFile,rm,mkdir,symlink,lstat} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -40,4 +40,19 @@ test('refuses mutable revisions, path traversal, symlink destinations, and local
 test('disposal cancels pending network work and waits for teardown',async t=>{
  const{models}=await fixture(t,(url,{signal})=>new Promise((resolve,reject)=>{signal.addEventListener('abort',()=>reject(signal.reason),{once:true});if(signal.aborted)reject(signal.reason);}));
  await models.action('recommendedDownload',{id:'sample'});await new Promise(resolve=>setImmediate(resolve));await models.dispose();assert.equal((await models.list()).jobs[0].status,'cancelled');await assert.rejects(models.action('recommended'),/unloaded/);
+});
+test('reuses verified sibling files via hardlink without duplicate downloads',async t=>{
+ const root=await mkdtemp(join(tmpdir(),'recommended-dedup-'));t.after(()=>rm(root,{recursive:true,force:true}));
+ const shared={name:'shared.safetensors',target:'shared.safetensors',role:'textEncoderPath',repo:'owner/model',revision:'b'.repeat(40),file:'shared.safetensors',size:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),downloadable:true};
+ const catalog=join(root,'catalog.json');await writeFile(catalog,JSON.stringify({models:[{id:'first',files:[shared]},{id:'second',files:[shared]}]}));
+ let requests=0;
+ const models=new RecommendedModels(pathToFileURL(catalog),join(root,'downloads'),async()=>{requests++;return new Response(bytes);});
+ t.after(()=>models.dispose());
+ await models.action('recommendedDownload',{id:'first'});
+ const first=await settled(models);assert.equal(first.status,'complete');
+ await models.action('recommendedDownload',{id:'second'});
+ const second=await settled(models);assert.equal(second.status,'complete');
+ assert.equal(requests,1);
+ const s1=await lstat(first.paths[0].path),s2=await lstat(second.paths[0].path);
+ assert.equal(s2.isSymbolicLink(),false);assert.equal(s1.ino,s2.ino);
 });

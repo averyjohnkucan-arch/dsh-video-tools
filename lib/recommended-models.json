@@ -26,8 +26,8 @@
           "evidence": "Local file SHA-256 matches the pinned publisher blob",
           "sha256": "ef7243612fdae7a75cb4d5cee9433e81380675fb6c213bd98ae74a9cd16561d1",
           "size": 26263858182,
-          "repo": "Lightricks/LTX-2.5",
-          "revision": "49b093a39c19169a8a81721dcc541e07e945232f",
+          "repo": "unsloth/LTX-2.5-GGUF",
+          "revision": "ac3c540c6025903784336e99b2dc179385c4c3b7",
           "file": "text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors"
         },
         {
@@ -38,8 +38,8 @@
           "evidence": "Local file SHA-256 matches the pinned publisher blob",
           "sha256": "685b06ee3d9b2039647698fc4ea33175112462fc374e2777312c907897dfce8d",
           "size": 1452269922,
-          "repo": "Lightricks/LTX-2.5",
-          "revision": "49b093a39c19169a8a81721dcc541e07e945232f",
+          "repo": "unsloth/LTX-2.5-GGUF",
+          "revision": "ac3c540c6025903784336e99b2dc179385c4c3b7",
           "file": "vae/ltx-2.5-video-vae-conv-bf16.safetensors"
         },
         {
@@ -50,8 +50,8 @@
           "evidence": "Local file SHA-256 matches the pinned publisher blob",
           "sha256": "c52733d37f6a7fb7949c3dc0fb468c6cb2169e4d836983a73babb9f0d54837a5",
           "size": 364866540,
-          "repo": "Lightricks/LTX-2.5",
-          "revision": "49b093a39c19169a8a81721dcc541e07e945232f",
+          "repo": "unsloth/LTX-2.5-GGUF",
+          "revision": "ac3c540c6025903784336e99b2dc179385c4c3b7",
           "file": "vae/ltx-2.5-audio-vae-bf16.safetensors"
         }
       ],
@@ -82,8 +82,8 @@
           "evidence": "Local file SHA-256 matches the pinned publisher blob",
           "sha256": "ef7243612fdae7a75cb4d5cee9433e81380675fb6c213bd98ae74a9cd16561d1",
           "size": 26263858182,
-          "repo": "Lightricks/LTX-2.5",
-          "revision": "49b093a39c19169a8a81721dcc541e07e945232f",
+          "repo": "unsloth/LTX-2.5-GGUF",
+          "revision": "ac3c540c6025903784336e99b2dc179385c4c3b7",
           "file": "text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors"
         },
         {
@@ -94,8 +94,8 @@
           "evidence": "Local file SHA-256 matches the pinned publisher blob",
           "sha256": "685b06ee3d9b2039647698fc4ea33175112462fc374e2777312c907897dfce8d",
           "size": 1452269922,
-          "repo": "Lightricks/LTX-2.5",
-          "revision": "49b093a39c19169a8a81721dcc541e07e945232f",
+          "repo": "unsloth/LTX-2.5-GGUF",
+          "revision": "ac3c540c6025903784336e99b2dc179385c4c3b7",
           "file": "vae/ltx-2.5-video-vae-conv-bf16.safetensors"
         },
         {
@@ -106,8 +106,8 @@
           "evidence": "Local file SHA-256 matches the pinned publisher blob",
           "sha256": "c52733d37f6a7fb7949c3dc0fb468c6cb2169e4d836983a73babb9f0d54837a5",
           "size": 364866540,
-          "repo": "Lightricks/LTX-2.5",
-          "revision": "49b093a39c19169a8a81721dcc541e07e945232f",
+          "repo": "unsloth/LTX-2.5-GGUF",
+          "revision": "ac3c540c6025903784336e99b2dc179385c4c3b7",
           "file": "vae/ltx-2.5-audio-vae-bf16.safetensors"
         }
       ],
